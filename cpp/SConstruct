@@ -1,0 +1,8 @@
+import os
+from SCons.Script import SConscript, Glob, Default
+
+env = SConscript("godot-cpp/SConstruct")
+env.Append(CPPPATH=["src"])
+os.makedirs("bin", exist_ok=True)
+library = env.SharedLibrary("bin/learning" + env["suffix"], source=Glob("src/*.cpp"))
+Default(library)

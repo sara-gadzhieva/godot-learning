@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://dk6fs30ioch6o"]
+
+[ext_resource type="Script" uid="uid://dhheqlw2rkem2" path="res://scripts/main.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ddftbn13xnhfx" path="res://assets/room.png" id="2"]
+[ext_resource type="PackedScene" uid="uid://bvoag8whxue0t" path="res://scenes/player.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/note.tscn" id="4"]
+
+[sub_resource type="RectangleShape2D" id="R0"]
+size = Vector2(464, 16)
+
+[sub_resource type="RectangleShape2D" id="R1"]
+size = Vector2(464, 12)
+
+[sub_resource type="RectangleShape2D" id="R2"]
+size = Vector2(8, 246)
+
+[sub_resource type="RectangleShape2D" id="R3"]
+size = Vector2(8, 246)
+
+[sub_resource type="RectangleShape2D" id="R4"]
+size = Vector2(72, 32)
+
+[sub_resource type="RectangleShape2D" id="R5"]
+size = Vector2(80, 32)
+
+[node name="Main" type="Node2D" unique_id=1777146855]
+script = ExtResource("1")
+
+[node name="Room" type="Sprite2D" parent="." unique_id=213646916]
+texture = ExtResource("2")
+centered = false
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=342983138]
+
+[node name="Obstacle0" type="CollisionShape2D" parent="Walls" unique_id=48769473]
+position = Vector2(240, 16)
+shape = SubResource("R0")
+
+[node name="Obstacle1" type="CollisionShape2D" parent="Walls" unique_id=1111657782]
+position = Vector2(240, 256)
+shape = SubResource("R1")
+
+[node name="Obstacle2" type="CollisionShape2D" parent="Walls" unique_id=1337714563]
+position = Vector2(12, 135)
+shape = SubResource("R2")
+
+[node name="Obstacle3" type="CollisionShape2D" parent="Walls" unique_id=449476644]
+position = Vector2(468, 135)
+shape = SubResource("R3")
+
+[node name="Obstacle4" type="CollisionShape2D" parent="Walls" unique_id=1834999639]
+position = Vector2(136, 91)
+shape = SubResource("R4")
+
+[node name="Obstacle5" type="CollisionShape2D" parent="Walls" unique_id=956262532]
+position = Vector2(350, 166)
+shape = SubResource("R5")
+
+[node name="Note" parent="." unique_id=600572992 instance=ExtResource("4")]
+position = Vector2(380, 90)
+
+[node name="Player" parent="." unique_id=2136451803 instance=ExtResource("3")]
+position = Vector2(55, 195)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=252198553]
+
+[node name="Status" type="Label" parent="HUD" unique_id=356462265]
+offset_left = 22.0
+offset_top = 26.0
+theme_override_font_sizes/font_size = 12
+text = "улик: 0/1"
+
+[node name="Controls" type="Label" parent="HUD" unique_id=1960797972]
+offset_left = 22.0
+offset_top = 231.0
+theme_override_font_sizes/font_size = 11
+text = "WASD / стрелки — движение ; E — осмотр"

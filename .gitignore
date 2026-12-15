@@ -1,0 +1,8 @@
+.godot/
+*.tmp
+cpp/godot-cpp/
+cpp/bin/
+cpp/.sconsign.dblite
+*.obj
+*.os
+*.o
